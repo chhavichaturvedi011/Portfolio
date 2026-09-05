@@ -473,3 +473,19 @@
         min-height: 50px
     }
 }
+/* Contact form validation */
+.contact-form input[aria-invalid="true"],
+.contact-form textarea[aria-invalid="true"],
+.contact-form select[aria-invalid="true"] {
+    border-color: #f06a6a;
+    box-shadow: 0 0 0 3px rgba(240, 106, 106, .08)
+}
+
+.contact-form__field-error {
+    display: block;
+    margin-top: 6px;
+    color: #f19a9a;
+    font-size: 9px;
+    line-height: 1.35;
+    letter-spacing: .01em
+}

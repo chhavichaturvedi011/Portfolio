@@ -1,0 +1,11 @@
+.env
+.env.*
+!.env.example
+
+backend/.env
+backend01/.env
+frontend/.env
+frontend01/.env
+
+node_modules/
+dist/

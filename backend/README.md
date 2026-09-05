@@ -1,46 +1,32 @@
 # Chhavi Portfolio Backend
 
-Express + MongoDB backend for portfolio enquiries, quick email leads and visitor analytics.
+## Mail delivery
+This version uses the Gmail API over HTTPS (not SMTP), so it avoids Render Free SMTP port timeouts.
 
-## Render + Nodemailer
+Required Render environment variables:
+- MONGO_URI
+- CORS_ORIGINS
+- GOOGLE_CLIENT_ID
+- GOOGLE_CLIENT_SECRET
+- GOOGLE_REFRESH_TOKEN
+- GMAIL_USER
+- OWNER_EMAIL
+- ADMIN_API_KEY
+- ANALYTICS_HASH_SECRET
 
-This version keeps Nodemailer, but is configured for a Render-friendly SMTP relay on port **2525**. Gmail SMTP ports 465/587 can time out on some Render plans, so use a provider that supports 2525 (for example Brevo SMTP Relay).
+Optional:
+- SEND_CLIENT_CONFIRMATION=true
+- EMAIL_ON_EVERY_VISIT=false
 
-### 1. Create SMTP credentials
+`src/services/mailer.js` exports `sendEnquiryMail`, `sendQuickLeadMail`, `sendVisitAlert`, and `verifyMailer`, fixing the previous Render startup error caused by a missing named export.
 
-Create a Brevo account, verify the sender email you want to use, then create an SMTP key. In Brevo the SMTP login and SMTP key are separate values.
+## Contact validation
+POST `/api/contact` now requires:
+- name
+- email
+- phone (exactly 10 digits after optional +91/leading 0 normalization)
+- projectType
+- timeline
+- message
 
-### 2. Render Environment Variables
-
-Use `.env.example` as the template. Important values:
-
-```env
-SMTP_HOST=smtp-relay.brevo.com
-SMTP_PORT=2525
-SMTP_SECURE=false
-SMTP_USER=YOUR_BREVO_SMTP_LOGIN
-SMTP_PASS=YOUR_BREVO_SMTP_KEY
-SMTP_FROM_EMAIL=YOUR_VERIFIED_SENDER_EMAIL
-OWNER_EMAIL=chhavichaturvedi011@gmail.com
-```
-
-`SMTP_FROM_EMAIL` must be a sender verified in the SMTP provider. `OWNER_EMAIL` is where enquiries are delivered. `replyTo` is automatically set to the visitor/client email so you can reply directly.
-
-### 3. CORS
-
-Do not put a trailing slash on your Vercel origin:
-
-```env
-CORS_ORIGINS=https://YOUR-PORTFOLIO.vercel.app
-```
-
-### 4. Run locally
-
-```bash
-npm install
-npm start
-```
-
-## Important
-
-Do not commit `.env`. This archive contains only `.env.example`. Rotate any credentials that have previously been exposed in a message, screenshot or Git history.
+Never commit your real Google OAuth secrets or MongoDB credentials. Use Render Environment Variables.

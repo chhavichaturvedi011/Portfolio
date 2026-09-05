@@ -4,9 +4,9 @@ const enquirySchema = new mongoose.Schema(
   {
     name: { type: String, required: true, trim: true },
     email: { type: String, required: true, trim: true, lowercase: true, index: true },
-    phone: { type: String, default: "", trim: true },
-    projectType: { type: String, default: "", trim: true },
-    timeline: { type: String, default: "", trim: true },
+    phone: { type: String, required: true, trim: true, match: [/^\d{10}$/, "Phone number must be exactly 10 digits"] },
+    projectType: { type: String, required: true, trim: true },
+    timeline: { type: String, required: true, trim: true },
     message: { type: String, required: true, trim: true },
     visitorId: { type: String, default: "", index: true },
     status: {

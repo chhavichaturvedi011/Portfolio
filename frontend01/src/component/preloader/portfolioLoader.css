@@ -1,0 +1,625 @@
+@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@500;600;700&display=swap');
+
+.portfolio-loader {
+  --cream: #f8f3e8;
+  --paper: #fffaf0;
+  --ink: #111111;
+  --orange: #f5a000;
+  position: fixed;
+  inset: 0;
+  z-index: 99999;
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+  background: var(--cream);
+  color: var(--ink);
+  isolation: isolate;
+}
+
+.portfolio-loader::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(17,17,17,.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(17,17,17,.045) 1px, transparent 1px);
+  background-size: 42px 42px;
+  opacity: .72;
+}
+
+.portfolio-loader::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 30;
+  pointer-events: none;
+  background: var(--ink);
+  transform: translateY(102%);
+}
+
+.portfolio-loader--leaving::after {
+  animation: portfolioCurtain .72s cubic-bezier(.76,0,.24,1) forwards;
+}
+
+.portfolio-loader__grid { display:none; }
+
+.portfolio-loader__glow {
+  position:absolute;
+  border-radius:50%;
+  pointer-events:none;
+  filter:blur(2px);
+}
+.portfolio-loader__glow--one {
+  width:min(520px,42vw); aspect-ratio:1; left:-10%; top:-30%;
+  background:radial-gradient(circle, rgba(245,160,0,.18), rgba(245,160,0,0) 68%);
+}
+.portfolio-loader__glow--two {
+  width:min(560px,46vw); aspect-ratio:1; right:-14%; bottom:-38%;
+  background:radial-gradient(circle, rgba(245,160,0,.13), rgba(245,160,0,0) 70%);
+}
+
+.portfolio-loader__stage {
+  position: relative;
+  width: min(1280px, 95vw);
+  height: min(760px, 92vh);
+  min-height: 520px;
+  display:grid;
+  place-items:center;
+}
+
+.portfolio-loader__eyebrow {
+  position:absolute;
+  z-index:12;
+  top:clamp(26px,5vh,58px);
+  left:50%;
+  transform:translateX(-50%);
+  display:flex;
+  align-items:center;
+  gap:16px;
+  opacity:0;
+  animation:loaderFadeDown .65s .42s ease forwards;
+  white-space:nowrap;
+}
+.portfolio-loader__eyebrow span { width:clamp(34px,5vw,78px); height:1px; background:rgba(17,17,17,.26); }
+.portfolio-loader__eyebrow p { margin:0; font:700 clamp(9px,.8vw,11px)/1 'DM Sans',sans-serif; letter-spacing:.3em; color:#6e665a; }
+
+.portfolio-loader__wordmark {
+  position:absolute;
+  z-index:5;
+  inset:50% 0 auto;
+  transform:translateY(-50%);
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  width:100%;
+  pointer-events:none;
+}
+.portfolio-loader__word {
+  display:block;
+  font-family:'Bebas Neue','Arial Narrow',sans-serif;
+  font-size:clamp(92px,18.8vw,286px);
+  font-weight:400;
+  line-height:.72;
+  letter-spacing:-.025em;
+  text-transform:uppercase;
+  will-change:transform,opacity;
+  text-shadow:0 10px 34px rgba(38,28,12,.055);
+}
+.portfolio-loader__word--port { color:var(--ink); transform:translateX(-120%); opacity:0; animation:portEnter 1.08s .12s cubic-bezier(.16,1,.3,1) forwards; }
+.portfolio-loader__word--folio { color:var(--orange); transform:translateX(120%); opacity:0; animation:folioEnter 1.08s .22s cubic-bezier(.16,1,.3,1) forwards; }
+
+.portfolio-loader__portrait-wrap {
+  position:absolute;
+  z-index:9;
+  left:50%;
+  bottom:-2%;
+  width:clamp(270px,31vw,455px);
+  height:84%;
+  transform:translate(-50%,115%) scale(.78);
+  transform-origin:50% 100%;
+  opacity:0;
+  animation:portraitPop 1.16s .72s cubic-bezier(.16,1.24,.35,1) forwards;
+}
+.portfolio-loader__portrait-wrap::before {
+  content:"";
+  position:absolute;
+  left:50%; top:46%;
+  width:88%; aspect-ratio:1;
+  transform:translate(-50%,-50%);
+  border-radius:50%;
+  background:rgba(255,255,255,.68);
+  border:1px solid rgba(17,17,17,.12);
+  box-shadow:0 0 0 18px rgba(245,160,0,.06), 0 0 0 38px rgba(17,17,17,.025);
+  z-index:-2;
+}
+.portfolio-loader__portrait-wrap::after {
+  content:"";
+  position:absolute;
+  left:50%; bottom:4%; width:78%; height:8%;
+  transform:translateX(-50%);
+  border-radius:50%;
+  background:rgba(17,17,17,.18);
+  filter:blur(20px);
+  z-index:-3;
+}
+.portfolio-loader__portrait-halo {
+  position:absolute;
+  z-index:-1;
+  left:50%; top:46%; width:94%; aspect-ratio:1;
+  transform:translate(-50%,-50%) scale(.35);
+  border-radius:50%;
+  border:1px dashed rgba(245,160,0,.72);
+  opacity:0;
+  animation:haloPop .9s 1.02s cubic-bezier(.16,1,.3,1) forwards, haloSpin 18s 1.9s linear infinite;
+}
+.portfolio-loader__portrait { position:absolute; inset:0; width:100%; height:100%; object-fit:contain; object-position:center bottom; user-select:none; filter:drop-shadow(0 28px 30px rgba(26,20,12,.16)); }
+
+.portfolio-loader__micro {
+  position:absolute;
+  top:66%;
+  z-index:12;
+  color:#756c5f;
+  font:800 clamp(8px,.72vw,10px)/1.45 'DM Sans',sans-serif;
+  letter-spacing:.25em;
+  text-transform:uppercase;
+  opacity:0;
+  animation:loaderMicro .7s 1.48s ease forwards;
+}
+.portfolio-loader__micro--left { left:2%; text-align:left; }
+.portfolio-loader__micro--right { right:2%; text-align:right; }
+
+.portfolio-loader__footer {
+  position:absolute;
+  z-index:12;
+  left:50%; bottom:clamp(20px,3.8vh,38px);
+  width:min(780px,72vw);
+  transform:translateX(-50%);
+  display:grid;
+  grid-template-columns:auto 1fr auto;
+  align-items:center;
+  gap:18px;
+  opacity:0;
+  animation:loaderFooter .55s 1.65s ease forwards;
+}
+.portfolio-loader__footer>span { color:#8d8375; font:700 8px/1 'DM Sans',sans-serif; letter-spacing:.2em; white-space:nowrap; }
+.portfolio-loader__progress { height:2px; overflow:hidden; background:rgba(17,17,17,.12); }
+.portfolio-loader__progress i { display:block; height:100%; background:linear-gradient(90deg,var(--orange),#ffc44d); transform:translateX(-102%); animation:loaderProgress 1.55s 1.15s cubic-bezier(.65,0,.35,1) forwards; }
+.portfolio-loader--leaving .portfolio-loader__stage { animation:stageExit .58s cubic-bezier(.4,0,1,1) forwards; }
+
+.sr-only{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip:rect(0,0,0,0)!important;white-space:nowrap!important;border:0!important}
+
+@keyframes portEnter{0%{transform:translateX(-120%) skewX(-4deg);opacity:0;filter:blur(8px)}72%{opacity:1}84%{transform:translateX(3%) skewX(0);filter:blur(0)}100%{transform:translateX(0);opacity:1;filter:blur(0)}}
+@keyframes folioEnter{0%{transform:translateX(120%) skewX(4deg);opacity:0;filter:blur(8px)}72%{opacity:1}84%{transform:translateX(-3%) skewX(0);filter:blur(0)}100%{transform:translateX(0);opacity:1;filter:blur(0)}}
+@keyframes portraitPop{0%{transform:translate(-50%,115%) scale(.78);opacity:0}62%{opacity:1;transform:translate(-50%,-3%) scale(1.035)}82%{transform:translate(-50%,1%) scale(.99)}100%{transform:translate(-50%,0) scale(1);opacity:1}}
+@keyframes haloPop{0%{transform:translate(-50%,-50%) scale(.35);opacity:0}100%{transform:translate(-50%,-50%) scale(1);opacity:1}}
+@keyframes haloSpin{to{transform:translate(-50%,-50%) rotate(360deg)}}
+@keyframes loaderFadeDown{from{transform:translate(-50%,-12px);opacity:0}to{transform:translate(-50%,0);opacity:1}}
+@keyframes loaderMicro{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@keyframes loaderFooter{from{opacity:0;transform:translate(-50%,10px)}to{opacity:1;transform:translate(-50%,0)}}
+@keyframes loaderProgress{to{transform:translateX(0)}}
+@keyframes stageExit{to{opacity:0;transform:scale(.975);filter:blur(7px)}}
+@keyframes portfolioCurtain{0%{transform:translateY(102%)}55%{transform:translateY(0)}100%{transform:translateY(-102%)}}
+
+@media(max-width:760px){
+  .portfolio-loader__stage{width:94vw;height:88vh;min-height:500px}
+  .portfolio-loader__wordmark{top:48%;}
+  .portfolio-loader__word{font-size:clamp(72px,24vw,150px)}
+  .portfolio-loader__portrait-wrap{width:clamp(220px,54vw,330px);height:72%;bottom:0}
+  .portfolio-loader__micro{display:none}
+  .portfolio-loader__footer{width:86vw;grid-template-columns:1fr;gap:8px;text-align:center}.portfolio-loader__footer>span{display:none}
+}
+
+@media(prefers-reduced-motion:reduce){
+  .portfolio-loader *,.portfolio-loader::after{animation-duration:.01ms!important;animation-delay:0ms!important}
+}
+
+/* =========================================================
+   FINAL LOADER RESPONSIVE COMPOSITION
+   Phone/tablet intentionally preserve the desktop composition:
+   PORT — portrait — FOLIO on one horizontal visual axis.
+   ========================================================= */
+@media (max-width: 900px) {
+  .portfolio-loader__stage {
+    width: 100vw !important;
+    height: min(760px, 100vh) !important;
+    min-height: 520px !important;
+    overflow: hidden;
+  }
+
+  .portfolio-loader__wordmark {
+    top: 50% !important;
+    left: 0 !important;
+    right: 0 !important;
+    width: 100% !important;
+    padding: 0 4vw !important;
+    transform: translateY(-50%) !important;
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 0 !important;
+  }
+
+  .portfolio-loader__word {
+    width: 39vw !important;
+    font-size: clamp(70px, 20vw, 170px) !important;
+    line-height: .78 !important;
+    letter-spacing: -.035em !important;
+  }
+
+  .portfolio-loader__word--port {
+    text-align: left !important;
+  }
+
+  .portfolio-loader__word--folio {
+    text-align: right !important;
+  }
+
+  .portfolio-loader__portrait-wrap {
+    left: 50% !important;
+    bottom: 5% !important;
+    width: clamp(230px, 42vw, 360px) !important;
+    height: 76% !important;
+  }
+
+  .portfolio-loader__portrait-wrap::before {
+    width: 78% !important;
+    top: 48% !important;
+  }
+
+  .portfolio-loader__portrait-halo {
+    width: 84% !important;
+    top: 48% !important;
+  }
+}
+
+@media (max-width: 600px) {
+  .portfolio-loader__stage {
+    height: 100svh !important;
+    min-height: 500px !important;
+  }
+
+  .portfolio-loader__eyebrow {
+    top: 28px !important;
+    gap: 8px !important;
+  }
+
+  .portfolio-loader__eyebrow span {
+    width: 28px !important;
+  }
+
+  .portfolio-loader__eyebrow p {
+    font-size: 6px !important;
+    letter-spacing: .22em !important;
+  }
+
+  .portfolio-loader__wordmark {
+    top: 48% !important;
+    padding: 0 3.5vw !important;
+  }
+
+  .portfolio-loader__word {
+    width: 42vw !important;
+    font-size: clamp(50px, 20.5vw, 92px) !important;
+    line-height: .8 !important;
+  }
+
+  .portfolio-loader__portrait-wrap {
+    bottom: 7% !important;
+    width: clamp(170px, 48vw, 230px) !important;
+    height: 66% !important;
+  }
+
+  .portfolio-loader__portrait-wrap::before {
+    width: 82% !important;
+    top: 49% !important;
+    box-shadow: 0 0 0 10px rgba(245,160,0,.06), 0 0 0 20px rgba(17,17,17,.025) !important;
+  }
+
+  .portfolio-loader__portrait-halo {
+    width: 88% !important;
+    top: 49% !important;
+  }
+
+  .portfolio-loader__micro {
+    display: block !important;
+    top: 63% !important;
+    font-size: 5px !important;
+    letter-spacing: .18em !important;
+  }
+
+  .portfolio-loader__micro--left {
+    left: 4% !important;
+  }
+
+  .portfolio-loader__micro--right {
+    right: 4% !important;
+  }
+
+  .portfolio-loader__footer {
+    bottom: 18px !important;
+    width: 78vw !important;
+    grid-template-columns: 1fr !important;
+  }
+
+  .portfolio-loader__footer > span {
+    display: none !important;
+  }
+}
+
+@media (max-width: 380px) {
+  .portfolio-loader__word {
+    font-size: clamp(45px, 19.5vw, 74px) !important;
+  }
+
+  .portfolio-loader__portrait-wrap {
+    width: 176px !important;
+    height: 64% !important;
+  }
+
+  .portfolio-loader__micro {
+    display: none !important;
+  }
+}
+
+/* =========================================================
+   V3 LOADER — preserve desktop PORT / portrait / FOLIO layout
+   on tablets and phones instead of turning it into a stacked poster.
+   ========================================================= */
+@media (max-width: 900px) {
+  .portfolio-loader__stage {
+    width: 100vw !important;
+    height: 100svh !important;
+    min-height: 480px !important;
+    max-height: none !important;
+  }
+
+  .portfolio-loader__wordmark {
+    top: 51% !important;
+    inset-inline: 0 !important;
+    width: 100% !important;
+    padding: 0 3.5vw !important;
+    display: grid !important;
+    grid-template-columns: 1fr 1fr !important;
+    align-items: center !important;
+    transform: translateY(-50%) !important;
+  }
+
+  .portfolio-loader__word {
+    width: auto !important;
+    font-size: clamp(70px, 17vw, 150px) !important;
+    line-height: .75 !important;
+  }
+
+  .portfolio-loader__word--port {
+    justify-self: start !important;
+    text-align: left !important;
+  }
+
+  .portfolio-loader__word--folio {
+    justify-self: end !important;
+    text-align: right !important;
+  }
+
+  .portfolio-loader__portrait-wrap {
+    left: 50% !important;
+    bottom: 3.5% !important;
+    width: clamp(225px, 38vw, 350px) !important;
+    height: 82% !important;
+  }
+
+  .portfolio-loader__portrait-wrap::before {
+    width: 78% !important;
+    top: 47% !important;
+  }
+
+  .portfolio-loader__portrait-halo {
+    width: 84% !important;
+    top: 47% !important;
+  }
+}
+
+@media (max-width: 600px) {
+  .portfolio-loader__stage {
+    min-height: 520px !important;
+  }
+
+  .portfolio-loader__eyebrow {
+    top: 24px !important;
+  }
+
+  .portfolio-loader__wordmark {
+    top: 50% !important;
+    padding: 0 4vw !important;
+  }
+
+  .portfolio-loader__word {
+    font-size: clamp(48px, 16.8vw, 76px) !important;
+    letter-spacing: -.035em !important;
+  }
+
+  .portfolio-loader__portrait-wrap {
+    bottom: 4% !important;
+    width: clamp(165px, 43vw, 215px) !important;
+    height: 78% !important;
+  }
+
+  .portfolio-loader__portrait-wrap::before {
+    width: 94% !important;
+    top: 48% !important;
+    box-shadow: 0 0 0 8px rgba(245,160,0,.055), 0 0 0 16px rgba(17,17,17,.025) !important;
+  }
+
+  .portfolio-loader__portrait-halo {
+    width: 100% !important;
+    top: 48% !important;
+  }
+
+  .portfolio-loader__micro {
+    display: block !important;
+    top: 64% !important;
+    font-size: 4.7px !important;
+    letter-spacing: .15em !important;
+  }
+
+  .portfolio-loader__micro--left { left: 5% !important; }
+  .portfolio-loader__micro--right { right: 5% !important; }
+
+  .portfolio-loader__footer {
+    bottom: 16px !important;
+    width: 70vw !important;
+  }
+}
+
+@media (max-width: 390px) {
+  .portfolio-loader__word {
+    font-size: clamp(44px, 16.4vw, 64px) !important;
+  }
+
+  .portfolio-loader__portrait-wrap {
+    width: clamp(150px, 42vw, 180px) !important;
+    height: 76% !important;
+  }
+}
+
+/* =========================================================
+   V4 PHONE / TABLET LOADER COMPOSITION
+   Keep PORT — portrait/circle — FOLIO on one visual line.
+   The person sits over the circle instead of below it.
+   ========================================================= */
+@media (max-width: 900px) {
+  .portfolio-loader__stage {
+    width: 100vw !important;
+    height: 100vh !important;
+    min-height: 0 !important;
+  }
+
+  .portfolio-loader__wordmark {
+    top: 50% !important;
+    left: 0 !important;
+    right: 0 !important;
+    width: 100% !important;
+    transform: translateY(-50%) !important;
+    padding: 0 4.5vw !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    z-index: 5 !important;
+  }
+
+  .portfolio-loader__word {
+    font-size: clamp(54px, 17vw, 106px) !important;
+    line-height: .78 !important;
+    letter-spacing: -.025em !important;
+  }
+
+  .portfolio-loader__portrait-wrap {
+    left: 50% !important;
+    top: 50% !important;
+    bottom: auto !important;
+    width: clamp(150px, 37vw, 270px) !important;
+    height: clamp(220px, 52vw, 390px) !important;
+    transform: translate(-50%, -38%) scale(.78);
+    transform-origin: 50% 50% !important;
+    z-index: 10 !important;
+  }
+
+  .portfolio-loader__portrait-wrap::before {
+    left: 50% !important;
+    top: 30% !important;
+    width: 92% !important;
+    aspect-ratio: 1 !important;
+    transform: translate(-50%, -50%) !important;
+  }
+
+  .portfolio-loader__portrait-halo {
+    left: 50% !important;
+    top: 30% !important;
+    width: 98% !important;
+  }
+
+  .portfolio-loader__portrait {
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: contain !important;
+    object-position: center bottom !important;
+  }
+
+  .portfolio-loader__micro {
+    top: 65% !important;
+  }
+
+  .portfolio-loader__footer {
+    bottom: 4vh !important;
+    width: min(78vw, 620px) !important;
+  }
+}
+
+@media (max-width: 600px) {
+  .portfolio-loader__eyebrow {
+    top: 26px !important;
+    gap: 9px !important;
+  }
+
+  .portfolio-loader__eyebrow span {
+    width: 30px !important;
+  }
+
+  .portfolio-loader__eyebrow p {
+    font-size: 6px !important;
+    letter-spacing: .24em !important;
+  }
+
+  .portfolio-loader__wordmark {
+    top: 51% !important;
+    padding: 0 4vw !important;
+  }
+
+  .portfolio-loader__word {
+    font-size: clamp(50px, 16.6vw, 74px) !important;
+  }
+
+  .portfolio-loader__portrait-wrap {
+    top: 51% !important;
+    width: clamp(138px, 39vw, 185px) !important;
+    height: clamp(215px, 59vw, 290px) !important;
+  }
+
+  .portfolio-loader__portrait-wrap::before,
+  .portfolio-loader__portrait-halo {
+    top: 28% !important;
+  }
+
+  .portfolio-loader__micro {
+    top: 64% !important;
+    font-size: 5px !important;
+    letter-spacing: .17em !important;
+  }
+
+  .portfolio-loader__micro--left { left: 5vw !important; }
+  .portfolio-loader__micro--right { right: 5vw !important; }
+
+  .portfolio-loader__footer {
+    width: 78vw !important;
+    bottom: 16px !important;
+    gap: 8px !important;
+  }
+
+  .portfolio-loader__footer > span {
+    font-size: 5px !important;
+    letter-spacing: .14em !important;
+  }
+}
+
+/* Re-declare the mobile portrait entrance with the new centred position. */
+@media (max-width: 900px) {
+  .portfolio-loader__portrait-wrap {
+    animation-name: portraitPopMobile !important;
+  }
+}
+
+@keyframes portraitPopMobile {
+  0%   { transform: translate(-50%, 75%) scale(.78); opacity: 0; }
+  62%  { transform: translate(-50%, -40%) scale(1.035); opacity: 1; }
+  82%  { transform: translate(-50%, -37%) scale(.99); }
+  100% { transform: translate(-50%, -38%) scale(1); opacity: 1; }
+}

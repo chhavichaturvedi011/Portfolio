@@ -4,21 +4,36 @@ import Visit from "../models/Visit.js";
 import { sendEnquiryMail, sendQuickLeadMail } from "../services/mailer.js";
 import { cleanText, normalizeEmail, isEmail } from "../utils/sanitize.js";
 
+function normalizePhone(value) {
+  let digits = String(value || "").replace(/\D/g, "");
+  if (digits.length === 12 && digits.startsWith("91")) digits = digits.slice(2);
+  if (digits.length === 11 && digits.startsWith("0")) digits = digits.slice(1);
+  return digits;
+}
+
 export async function createEnquiry(req, res, next) {
   try {
     const name = cleanText(req.body.name, 120);
     const email = normalizeEmail(req.body.email);
-    const phone = cleanText(req.body.phone, 40);
+    const phone = normalizePhone(req.body.phone);
     const projectType = cleanText(req.body.projectType, 100);
     const timeline = cleanText(req.body.timeline, 100);
     const message = cleanText(req.body.message, 5000);
     const visitorId = cleanText(req.body.visitorId, 120);
 
-    if (!name || !email || !message) {
-      return res.status(400).json({ success: false, message: "Name, email and project details are required." });
+    if (!name || !email || !phone || !projectType || !timeline || !message) {
+      return res.status(400).json({
+        success: false,
+        message: "Name, email, 10-digit phone number, project type, timeline and project details are required.",
+      });
     }
+
     if (!isEmail(email)) {
       return res.status(400).json({ success: false, message: "Please enter a valid email address." });
+    }
+
+    if (!/^\d{10}$/.test(phone)) {
+      return res.status(400).json({ success: false, message: "Please enter a valid 10-digit phone number." });
     }
 
     const enquiry = await Enquiry.create({
@@ -52,7 +67,7 @@ export async function createEnquiry(req, res, next) {
       emailSent,
       message: emailSent
         ? "Your project enquiry has been sent successfully."
-        : "Your project enquiry has been received successfully.",
+        : "Your project enquiry has been saved, but the email notification could not be sent.",
       enquiryId: enquiry._id,
     });
   } catch (error) {
@@ -114,10 +129,11 @@ export async function createQuickLead(req, res, next) {
     return res.status(201).json({
       success: true,
       emailSent,
-      message: "Thanks! I’ll get back to you soon.",
+      message: emailSent
+        ? "Thanks! I will get back to you soon."
+        : "Thanks! Your email has been saved successfully.",
     });
   } catch (error) {
     next(error);
   }
 }
-
