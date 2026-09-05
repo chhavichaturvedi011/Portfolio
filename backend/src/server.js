@@ -14,16 +14,17 @@ app.use(express.json({ limit: "64kb" }));
 
 const allowedOrigins = String(process.env.CORS_ORIGINS || "http://localhost:5173")
   .split(",")
-  .map((x) => x.trim())
+  .map((x) => x.trim().replace(/\/$/, ""))
   .filter(Boolean);
 
 app.use(
   cors({
     origin(origin, callback) {
-      if (!origin || allowedOrigins.includes(origin)) return callback(null, true);
+      if (!origin || allowedOrigins.includes(String(origin).replace(/\/$/, ""))) return callback(null, true);
       return callback(new Error("Origin not allowed by CORS"));
     },
-    methods: ["GET", "POST"],
+    methods: ["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
+    allowedHeaders: ["Content-Type", "Authorization", "x-admin-key"],
   }),
 );
 

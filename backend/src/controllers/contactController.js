@@ -39,20 +39,20 @@ export async function createEnquiry(req, res, next) {
       );
     }
 
+    let emailSent = true;
     try {
       await sendEnquiryMail(enquiry);
     } catch (mailError) {
+      emailSent = false;
       console.error("Owner enquiry email failed:", mailError);
-      // Keep saved enquiry in DB, but tell frontend that delivery failed.
-      return res.status(502).json({
-        success: false,
-        message: "Your enquiry was saved, but email delivery failed. Please email me directly at chhavichaturvedi011@gmail.com.",
-      });
     }
 
     return res.status(201).json({
       success: true,
-      message: "Your project enquiry has been sent successfully.",
+      emailSent,
+      message: emailSent
+        ? "Your project enquiry has been sent successfully."
+        : "Your project enquiry has been received successfully.",
       enquiryId: enquiry._id,
     });
   } catch (error) {
@@ -103,18 +103,17 @@ export async function createQuickLead(req, res, next) {
       );
     }
 
+    let emailSent = true;
     try {
       await sendQuickLeadMail(lead);
     } catch (mailError) {
+      emailSent = false;
       console.error("Quick lead email failed:", mailError);
-      return res.status(502).json({
-        success: false,
-        message: "Your email was saved, but notification delivery failed. Please email me directly at chhavichaturvedi011@gmail.com.",
-      });
     }
 
     return res.status(201).json({
       success: true,
+      emailSent,
       message: "Thanks! I’ll get back to you soon.",
     });
   } catch (error) {
