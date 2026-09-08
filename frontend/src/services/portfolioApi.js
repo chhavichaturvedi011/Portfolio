@@ -1,4 +1,4 @@
-const API_BASE = (import.meta.env.VITE_API_URL || "http://localhost:5000").replace(/\/$/, "");
+const API_BASE = (import.meta.env.VITE_API_URL || "https://portfolio-jgl7.onrender.com").replace(/\/$/, "");
 
 function getOrCreate(key, storage) {
   let value = storage.getItem(key);
