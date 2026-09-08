@@ -94,3 +94,10 @@
   .skill-tile__icon { width: 30px !important; height: 30px !important; font-size: 14px !important; }
   .skill-tile__name { font-size: 9.5px !important; }
 }
+
+
+/* Count removed: keep the stack description visually balanced. */
+.skill-studio__intro p { margin-top:0; }
+@media (max-width: 760px) {
+  .skill-studio__intro { padding-top:8px; padding-bottom:8px; }
+}

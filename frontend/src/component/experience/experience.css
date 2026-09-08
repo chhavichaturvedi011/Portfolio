@@ -1616,3 +1616,74 @@
   /* remove duplicate tiny pseudo badge; the real Azure badge is enough */
   .journey-orbit--azure::after { display: none !important; }
 }
+
+
+/* === V5 phone journey spacing: keep portraits clear of the centre timeline === */
+@media (max-width: 600px) {
+  .experience-journey { padding-left:14px !important; padding-right:14px !important; }
+  .journey-body { padding-inline:2px; }
+  .journey-path { z-index:0 !important; }
+  .journey-dot { z-index:8 !important; }
+  .journey-copy, .journey-orbit { position:relative; z-index:2; }
+  .journey-step, .journey-step--right { gap:14px !important; min-height:285px !important; padding:30px 0 !important; }
+  .journey-step--left .journey-copy { padding:0 12px 0 2px !important; }
+  .journey-step--right .journey-copy { padding:0 2px 0 12px !important; }
+  .journey-step--left .journey-orbit { padding-left:12px !important; }
+  .journey-step--right .journey-orbit { padding-right:12px !important; }
+  .journey-orbit { height:215px !important; overflow:hidden !important; }
+  .journey-orbit img,
+  .journey-orbit--senior img,
+  .journey-orbit--start img,
+  .journey-orbit--cloud img {
+    height:198px !important;
+    max-width:86% !important;
+    object-fit:contain !important;
+  }
+  .journey-step--left .journey-orbit img { left:54% !important; }
+  .journey-step--right .journey-orbit img { left:46% !important; }
+  .journey-orbit--mern::before, .journey-orbit--azure::before {
+    width:180px !important; height:180px !important; max-width:88% !important; max-height:88% !important;
+  }
+}
+
+
+/* === V6 requested phone experience sizing + safe side spacing === */
+@media (max-width: 600px) {
+  .experience-journey {
+    padding-left: 18px !important;
+    padding-right: 18px !important;
+  }
+
+  /* Keep item 03 (Azure) balanced. */
+  .journey-orbit--azure img {
+    height: 202px !important;
+    max-width: 90% !important;
+    object-fit: contain !important;
+  }
+
+  /* Item 04 was visually too small: scale it to match the Azure visual. */
+  .journey-orbit--cloud img {
+    height: 224px !important;
+    width: auto !important;
+    max-width: 108% !important;
+    left: 48% !important;
+    bottom: -2px !important;
+    object-fit: contain !important;
+  }
+
+  .journey-step--right .journey-orbit--cloud {
+    padding-right: 4px !important;
+    overflow: visible !important;
+  }
+}
+
+@media (max-width: 390px) {
+  .experience-journey {
+    padding-left: 16px !important;
+    padding-right: 16px !important;
+  }
+  .journey-orbit--cloud img {
+    height: 214px !important;
+    max-width: 112% !important;
+  }
+}

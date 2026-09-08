@@ -554,11 +554,54 @@ function ProjectFlipCard({ project, index, flipped, onFlip }) {
 export default function Projects() {
   const { ref, visible } = useReveal();
   const [flippedId, setFlippedId] = useState(null);
+  const [mobileIndex, setMobileIndex] = useState(0);
+  const [isMobileCarousel, setIsMobileCarousel] = useState(false);
+  const touchStartX = useRef(null);
 
   const handleFlip = (projectId) => {
     setFlippedId((current) =>
       current === projectId ? null : projectId
     );
+  };
+
+  useEffect(() => {
+    const media = window.matchMedia("(max-width: 680px)");
+    const sync = () => setIsMobileCarousel(media.matches);
+    sync();
+    media.addEventListener?.("change", sync);
+    return () => media.removeEventListener?.("change", sync);
+  }, []);
+
+  useEffect(() => {
+    if (!isMobileCarousel || flippedId) return undefined;
+    const timer = window.setInterval(() => {
+      setMobileIndex((current) => (current + 1) % PROJECTS.length);
+    }, 3800);
+    return () => window.clearInterval(timer);
+  }, [isMobileCarousel, flippedId]);
+
+  useEffect(() => {
+    if (isMobileCarousel) setFlippedId(null);
+  }, [mobileIndex, isMobileCarousel]);
+
+  const moveMobile = (direction) => {
+    setFlippedId(null);
+    setMobileIndex((current) =>
+      (current + direction + PROJECTS.length) % PROJECTS.length
+    );
+  };
+
+  const handleTouchStart = (event) => {
+    touchStartX.current = event.touches?.[0]?.clientX ?? null;
+  };
+
+  const handleTouchEnd = (event) => {
+    if (touchStartX.current == null || flippedId) return;
+    const endX = event.changedTouches?.[0]?.clientX ?? touchStartX.current;
+    const delta = endX - touchStartX.current;
+    touchStartX.current = null;
+    if (Math.abs(delta) < 42) return;
+    moveMobile(delta < 0 ? 1 : -1);
   };
 
   return (
@@ -596,7 +639,12 @@ export default function Projects() {
           <small>Click a cover to reveal details</small>
         </div>
 
-        <div className="editorial-projects__grid">
+        <div
+          className={`editorial-projects__grid ${isMobileCarousel ? "is-mobile-carousel" : ""}`}
+          style={{ "--mobile-project-index": mobileIndex }}
+          onTouchStart={handleTouchStart}
+          onTouchEnd={handleTouchEnd}
+        >
           {PROJECTS.map((project, index) => (
             <ProjectFlipCard
               key={project.id}
@@ -607,6 +655,24 @@ export default function Projects() {
             />
           ))}
         </div>
+
+        <div className="editorial-projects__mobile-controls" aria-label="Project carousel controls">
+          <button type="button" onClick={() => moveMobile(-1)} aria-label="Previous project">←</button>
+          <div className="editorial-projects__mobile-dots">
+            {PROJECTS.map((project, index) => (
+              <button
+                type="button"
+                key={project.id}
+                className={index === mobileIndex ? "is-active" : ""}
+                onClick={() => { setFlippedId(null); setMobileIndex(index); }}
+                aria-label={`Show ${project.title}`}
+                aria-current={index === mobileIndex ? "true" : undefined}
+              />
+            ))}
+          </div>
+          <button type="button" onClick={() => moveMobile(1)} aria-label="Next project">→</button>
+        </div>
+        <p className="editorial-projects__mobile-note">Swipe to browse • tap a card to pause & flip</p>
       </div>
     </section>
   );

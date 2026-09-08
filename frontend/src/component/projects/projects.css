@@ -1958,3 +1958,103 @@
     padding: 7px !important;
   }
 }
+
+
+/* =========================================================
+   V5 PHONE PROJECT CAROUSEL — one card at a time
+   Auto-advance is handled in React; tapping flips and pauses.
+   ========================================================= */
+.editorial-projects__mobile-controls,
+.editorial-projects__mobile-note { display:none; }
+
+@media (max-width: 680px) {
+  .editorial-projects { padding:72px 16px 86px !important; overflow:hidden; }
+  .editorial-projects__inner { width:100%; max-width:100%; overflow:hidden; }
+  .editorial-projects__grid.is-mobile-carousel {
+    display:flex !important;
+    grid-template-columns:none !important;
+    gap:0 !important;
+    width:100% !important;
+    align-items:stretch !important;
+    overflow:visible !important;
+    transform:translateX(calc(var(--mobile-project-index) * -100%));
+    transition:transform .62s cubic-bezier(.22,.75,.22,1);
+    touch-action:pan-y;
+    will-change:transform;
+  }
+  .editorial-projects__grid.is-mobile-carousel .editorial-project {
+    flex:0 0 100% !important;
+    width:100% !important;
+    min-width:100% !important;
+    padding:0 2px !important;
+  }
+  .editorial-projects__grid.is-mobile-carousel .editorial-project__scene {
+    width:100% !important;
+    height:560px !important;
+    min-height:560px !important;
+    aspect-ratio:auto !important;
+  }
+  .editorial-projects__grid.is-mobile-carousel .editorial-project__card {
+    height:100% !important;
+    min-height:560px !important;
+  }
+  .editorial-projects__grid.is-mobile-carousel .editorial-project__front,
+  .editorial-projects__grid.is-mobile-carousel .editorial-project__back { padding:15px !important; }
+  .editorial-projects__grid.is-mobile-carousel .editorial-project__image-shell {
+    height:225px !important;
+    min-height:225px !important;
+    border-radius:14px !important;
+  }
+  .editorial-projects__grid.is-mobile-carousel .editorial-project__topline {
+    min-height:28px !important; font-size:7px !important; padding-right:36px !important;
+  }
+  .editorial-projects__grid.is-mobile-carousel .editorial-project__number { font-size:7px !important; top:16px !important; right:16px !important; }
+  .editorial-projects__grid.is-mobile-carousel .editorial-project__front-copy { padding:17px 3px 2px !important; gap:12px !important; }
+  .editorial-projects__grid.is-mobile-carousel .editorial-project__mini-label { font-size:6px !important; }
+  .editorial-projects__grid.is-mobile-carousel .editorial-project__front-copy h3 { font-size:30px !important; }
+  .editorial-projects__grid.is-mobile-carousel .editorial-project__label { font-size:6.5px !important; }
+  .editorial-projects__grid.is-mobile-carousel .editorial-project__summary {
+    font-size:9px !important; line-height:1.55 !important; -webkit-line-clamp:3;
+  }
+  .editorial-projects__grid.is-mobile-carousel .editorial-project__tech-preview { gap:6px !important; margin-top:10px !important; }
+  .editorial-projects__grid.is-mobile-carousel .editorial-project__tech-preview span { min-height:25px !important; padding:0 9px !important; font-size:6px !important; }
+  .editorial-projects__grid.is-mobile-carousel .editorial-project__flip-copy { max-width:none !important; font-size:5.5px !important; }
+  .editorial-projects__grid.is-mobile-carousel .editorial-project__visit { min-height:38px !important; padding:0 12px !important; font-size:6.5px !important; }
+  .editorial-projects__grid.is-mobile-carousel .editorial-project__back { overflow:auto !important; overscroll-behavior:contain; }
+  .editorial-projects__grid.is-mobile-carousel .editorial-project__back-head h3 { font-size:25px !important; }
+  .editorial-projects__grid.is-mobile-carousel .editorial-project__back-head span,
+  .editorial-projects__grid.is-mobile-carousel .editorial-project__description small,
+  .editorial-projects__grid.is-mobile-carousel .editorial-project__stack small { font-size:6px !important; }
+  .editorial-projects__grid.is-mobile-carousel .editorial-project__meta-grid div { min-height:54px !important; padding:8px !important; }
+  .editorial-projects__grid.is-mobile-carousel .editorial-project__meta-grid small { font-size:5px !important; }
+  .editorial-projects__grid.is-mobile-carousel .editorial-project__meta-grid strong,
+  .editorial-projects__grid.is-mobile-carousel .editorial-project__status { font-size:7px !important; }
+  .editorial-projects__grid.is-mobile-carousel .editorial-project__description p { font-size:8px !important; -webkit-line-clamp:5; }
+  .editorial-projects__grid.is-mobile-carousel .editorial-project__stack span { min-height:23px !important; padding:0 8px !important; font-size:5.5px !important; }
+  .editorial-projects__grid.is-mobile-carousel .editorial-project__back-hint,
+  .editorial-projects__grid.is-mobile-carousel .editorial-project__back-footer a,
+  .editorial-projects__grid.is-mobile-carousel .editorial-project__private-link { font-size:5.5px !important; max-width:none !important; }
+
+  .editorial-projects__mobile-controls {
+    display:flex; align-items:center; justify-content:center; gap:14px; margin-top:20px;
+  }
+  .editorial-projects__mobile-controls > button {
+    width:38px; height:38px; border:1px solid #d8cbb8; border-radius:50%; background:#fffaf2; color:#111;
+    font-size:17px; font-weight:800; cursor:pointer;
+  }
+  .editorial-projects__mobile-dots { display:flex; gap:6px; align-items:center; max-width:170px; overflow:hidden; }
+  .editorial-projects__mobile-dots button {
+    flex:0 0 auto; width:7px; height:7px; padding:0; border:0; border-radius:999px; background:#d5c9b8; transition:.25s; cursor:pointer;
+  }
+  .editorial-projects__mobile-dots button.is-active { width:22px; background:#f5a000; }
+  .editorial-projects__mobile-note {
+    display:block; margin:10px 0 0; text-align:center; color:#9a8f80; font-size:7px; font-weight:800; letter-spacing:.08em; text-transform:uppercase;
+  }
+}
+
+@media (max-width: 390px) {
+  .editorial-projects { padding-inline:14px !important; }
+  .editorial-projects__grid.is-mobile-carousel .editorial-project__scene,
+  .editorial-projects__grid.is-mobile-carousel .editorial-project__card { height:525px !important; min-height:525px !important; }
+  .editorial-projects__grid.is-mobile-carousel .editorial-project__image-shell { height:205px !important; min-height:205px !important; }
+}

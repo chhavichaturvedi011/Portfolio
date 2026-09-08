@@ -67,11 +67,8 @@ products.
         </div>
 
         <div className="about-actions">
-          <button type="button" className="about-actions__primary" onClick={() => go("Project")}>
-            VIEW PROJECTS <span>↗</span>
-          </button>
-          <button type="button" className="about-actions__secondary" onClick={() => go("Contact")}>
-            HIRE ME
+          <button type="button" className="about-actions__primary" onClick={() => go("Contact")}>
+            HIRE ME <span>↗</span>
           </button>
         </div>
       </div>

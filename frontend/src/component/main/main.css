@@ -78,3 +78,20 @@
   .typing::after { animation:none; }
   .hero-studio * { scroll-behavior:auto !important; transition:none !important; }
 }
+
+
+/* === Requested CTA hierarchy + phone hero cleanup === */
+.hero-studio__primary {
+  border-color:#111;
+  background:#111;
+  color:#fff;
+  box-shadow:0 12px 28px rgba(17,17,17,.14);
+}
+.hero-studio__primary:hover { background:#f5a000; color:#111; border-color:#f5a000; }
+.hero-studio__secondary { box-shadow:none; background:transparent; }
+@media (max-width: 600px) {
+  .hero-studio { padding-inline:18px; }
+  .hero-studio__visual { display:none !important; }
+  .hero-studio { gap:0; }
+  .hero-studio__actions { margin-top:26px; }
+}

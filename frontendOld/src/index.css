@@ -1,0 +1,19 @@
+html { scroll-behavior: smooth; }
+html, body, #root { width: 100%; min-height: 100%; margin: 0; overflow-x: hidden; }
+body { min-width: 320px; background: #f8f3e8; }
+img, svg, video, canvas { max-width: 100%; }
+button, input, textarea, select { font: inherit; }
+section { scroll-margin-top: 20px; }
+::selection { background: #f5a000; color: #111; }
+@media (max-width: 600px) { body { padding-bottom: 0; } }
+
+/* Global responsive safety net */
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { overflow-x: clip; }
+section { width: 100%; min-width: 0; }
+button, input, textarea, select { max-width: 100%; }
+img { height: auto; }
+@media (max-width: 600px) {
+  body { min-width: 0; }
+}

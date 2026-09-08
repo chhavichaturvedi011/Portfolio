@@ -69,7 +69,6 @@ export default function Skills() {
             <h2 id="skills-title">Tools I use to turn <span>ideas into products.</span></h2>
           </div>
           <div className="skill-studio__intro">
-            <span className="skill-studio__count">18</span>
             <p>Frontend, backend, databases, SEO and delivery tools — organised as a practical production stack.</p>
           </div>
         </header>

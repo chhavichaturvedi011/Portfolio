@@ -1,0 +1,1618 @@
+.experience-journey {
+    --gold: #f5a000;
+    --ink: #111;
+    position: relative;
+    overflow: hidden;
+    background: #f7f1e6;
+    color: var(--ink);
+    padding: 110px 6vw 120px;
+    font-family: Inter, Arial, sans-serif
+}
+
+.journey-grid {
+    position: absolute;
+    inset: 0;
+    background-image: linear-gradient(rgba(52, 42, 28, .055) 1px, transparent 1px), linear-gradient(90deg, rgba(52, 42, 28, .055) 1px, transparent 1px);
+    background-size: 42px 42px;
+    pointer-events: none
+}
+
+.experience-journey:before,
+.experience-journey:after {
+    content: "";
+    position: absolute;
+    border: 1px solid rgba(245, 160, 0, .28);
+    border-radius: 50%;
+    width: 360px;
+    height: 360px
+}
+
+.experience-journey:before {
+    right: -210px;
+    top: -170px
+}
+
+.experience-journey:after {
+    left: -250px;
+    top: 34%
+}
+
+.journey-hero {
+    position: relative;
+    z-index: 2;
+    max-width: 1220px;
+    margin: auto;
+    min-height: 520px;
+    display: grid;
+    grid-template-columns: .95fr 1.05fr;
+    align-items: center;
+    gap: 70px
+}
+
+.journey-kicker {
+    font-size: 11px;
+    font-weight: 900;
+    letter-spacing: .28em;
+    color: #9a6500
+}
+
+.journey-intro h2 {
+    font-size: clamp(58px, 7vw, 105px);
+    line-height: .84;
+    letter-spacing: -.075em;
+    margin: 18px 0 28px
+}
+
+.journey-intro h2 em {
+    display: block;
+    color: var(--gold);
+    font-style: normal
+}
+
+.journey-intro>p {
+    max-width: 560px;
+    color: #655e55;
+    font-size: 17px;
+    line-height: 1.7
+}
+
+.journey-stats {
+    display: flex;
+    gap: 30px;
+    margin-top: 42px
+}
+
+.journey-stats span {
+    padding-left: 16px;
+    border-left: 1px solid var(--gold);
+    font-size: 11px;
+    color: #746b60
+}
+
+.journey-stats b {
+    display: block;
+    font-size: 28px;
+    color: var(--gold)
+}
+
+.journey-hero-visual {
+    height: 480px;
+    position: relative
+}
+
+.hero-orbit {
+    position: absolute;
+    inset: 20px 20px 10px;
+    border: 1.5px dashed var(--gold);
+    border-radius: 50%;
+    background: radial-gradient(circle, #ffd86b 0 35%, transparent 36%)
+}
+
+.hero-orbit img {
+    position: absolute;
+    bottom: -5px;
+    left: 50%;
+    transform: translateX(-50%);
+    height: 430px;
+    max-width: 72%;
+    object-fit: contain;
+    filter: drop-shadow(0 22px 20px rgba(0, 0, 0, .13))
+}
+
+.hero-orbit span {
+    position: absolute;
+    background: #fff;
+    padding: 10px 17px;
+    border-radius: 9px;
+    box-shadow: 0 10px 25px #8a6a2a1c;
+    font-size: 11px;
+    font-weight: 800
+}
+
+.hero-orbit span:nth-of-type(1) {
+    left: -20px;
+    top: 70px
+}
+
+.hero-orbit span:nth-of-type(2) {
+    left: -45px;
+    top: 180px;
+    color: #2876d8
+}
+
+.hero-orbit span:nth-of-type(3) {
+    left: 10px;
+    bottom: 80px;
+    color: #d77d00
+}
+
+.hero-orbit span:nth-of-type(4) {
+    right: -20px;
+    top: 155px
+}
+
+.journey-hero-visual>strong {
+    position: absolute;
+    right: -25px;
+    top: 25px;
+    font: italic 28px Georgia;
+    color: #302b25;
+    transform: rotate(-7deg)
+}
+
+.journey-body {
+    position: relative;
+    z-index: 2;
+    max-width: 1220px;
+    margin: 60px auto 0
+}
+
+.journey-path {
+    position: absolute;
+    left: 50%;
+    top: 40px;
+    bottom: 80px;
+    width: 2px;
+    transform: translateX(-50%);
+    background: rgba(245, 160, 0, .22)
+}
+
+.journey-path__fill {
+    width: 100%;
+    background: var(--gold);
+    box-shadow: 0 0 14px rgba(245, 160, 0, .55);
+    transition: height .12s linear
+}
+
+.journey-step {
+    position: relative;
+    min-height: 560px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 110px;
+    align-items: center;
+    padding: 65px 0;
+    opacity: .15;
+    transform: translateY(65px) scale(.985);
+    transition: opacity .8s ease, transform .8s cubic-bezier(.2, .75, .25, 1)
+}
+
+.journey-step.is-visible {
+    opacity: 1;
+    transform: none
+}
+
+.journey-step--right .journey-copy {
+    grid-column: 2
+}
+
+.journey-step--right .journey-orbit {
+    grid-column: 1;
+    grid-row: 1
+}
+
+.journey-number {
+    position: absolute;
+    top: 55px;
+    left: 0;
+    font-size: 112px;
+    line-height: 1;
+    font-weight: 900;
+    color: rgba(25, 22, 18, .055);
+    letter-spacing: -.08em
+}
+
+.journey-dot {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 13px;
+    height: 13px;
+    border: 3px solid #fff;
+    background: var(--gold);
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+    box-shadow: 0 0 0 1px rgba(245, 160, 0, .5)
+}
+
+.journey-copy {
+    position: relative;
+    padding: 0 20px
+}
+
+.journey-period {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    margin-bottom: 22px;
+    font-size: 12px;
+    font-weight: 700;
+    color: #665f56
+}
+
+.journey-period b {
+    background: #ffd33f;
+    border: 1px solid #e3a900;
+    border-radius: 999px;
+    padding: 8px 13px;
+    color: #16120c;
+    font-size: 9px;
+    letter-spacing: .1em
+}
+
+.journey-company {
+    display: flex;
+    gap: 16px;
+    align-items: center
+}
+
+.company-mark {
+    display: grid;
+    place-items: center;
+    width: 58px;
+    height: 58px;
+    border-radius: 15px;
+    background: #fff;
+    box-shadow: 0 10px 30px rgba(56, 42, 20, .08);
+    font-size: 18px;
+    font-weight: 950;
+    color: #2477be
+}
+
+.journey-company h3 {
+    font-size: 25px;
+    margin: 0 0 5px;
+    letter-spacing: -.04em
+}
+
+.journey-company h4 {
+    margin: 0;
+    color: var(--gold);
+    font-size: 19px
+}
+
+.journey-copy>p {
+    color: #625b52;
+    line-height: 1.65;
+    font-size: 14px;
+    max-width: 520px
+}
+
+.journey-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 9px;
+    margin-top: 22px
+}
+
+.journey-chips span {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    background: #fff;
+    border: 1px solid #eee3d1;
+    border-radius: 12px;
+    padding: 10px 12px;
+    font-size: 10px;
+    font-weight: 750;
+    box-shadow: 0 8px 18px rgba(64, 45, 16, .05)
+}
+
+.journey-chips svg {
+    font-size: 17px;
+    color: #1673bf
+}
+
+.journey-orbit {
+    position: relative;
+    height: 390px;
+    display: grid;
+    place-items: center
+}
+
+.journey-orbit img {
+    position: absolute;
+    z-index: 2;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    height: 350px;
+    max-width: 80%;
+    object-fit: contain;
+    filter: drop-shadow(0 20px 15px rgba(0, 0, 0, .12))
+}
+
+.journey-orbit--mern:before,
+.journey-orbit--azure:before {
+    content: "";
+    position: absolute;
+    width: 410px;
+    height: 410px;
+    border: 1.5px dashed var(--gold);
+    border-radius: 50%
+}
+
+.journey-orbit--mern b {
+    position: absolute;
+    right: 30px;
+    top: 25px;
+    font: italic 24px Georgia;
+    color: #7a7167;
+    transform: rotate(-9deg)
+}
+
+.orb {
+    position: absolute;
+    z-index: 4;
+    width: 58px;
+    height: 58px;
+    border-radius: 50%;
+    background: #fff;
+    display: grid;
+    place-items: center;
+    font-size: 30px;
+    box-shadow: 0 9px 24px #0001
+}
+
+.o1 {
+    left: 15%;
+    top: 22%;
+    color: #08aeea
+}
+
+.o2 {
+    right: 12%;
+    top: 18%;
+    color: #54a92e
+}
+
+.o3 {
+    left: 10%;
+    bottom: 20%;
+    color: #159447
+}
+
+.o4 {
+    right: 9%;
+    bottom: 24%;
+    color: #222
+}
+
+.journey-orbit--azure {
+    background: radial-gradient(circle at 50% 55%, rgba(91, 190, 255, .28), transparent 48%)
+}
+
+.journey-orbit--azure:before {
+    border-color: #4fa9e8
+}
+
+.azure-a {
+    font-size: 115px;
+    font-weight: 900;
+    color: #a0d2f5;
+    opacity: .9;
+    position: absolute;
+    z-index: 1;
+    right: 12%;
+    top: 2%
+}
+
+.cloud {
+    position: absolute;
+    z-index: 4;
+    background: #fff;
+    padding: 9px 13px;
+    border-radius: 999px;
+    box-shadow: 0 10px 24px #1c7bb51c;
+    font-size: 10px;
+    color: #2378ba
+}
+
+.c1 {
+    right: 8%;
+    top: 40%
+}
+
+.c2 {
+    right: 2%;
+    top: 62%
+}
+
+.c3 {
+    right: 11%;
+    bottom: 14%
+}
+
+.journey-orbit--cloud .server-art {
+    position: absolute;
+    left: 4%;
+    bottom: 20px;
+    width: 230px;
+    height: 230px;
+    border-radius: 50%;
+    background: radial-gradient(circle, #fff 0 35%, #dff4ff 65%, transparent 67%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    color: #48a7dc;
+    font-size: 58px
+}
+
+.server-art svg:nth-child(2) {
+    font-size: 95px;
+    color: #39444c
+}
+
+.journey-orbit--cloud img {
+    left: 43%;
+    height: 330px
+}
+
+.cloud-label {
+    position: absolute;
+    left: 0;
+    top: 35px;
+    font: 700 18px Georgia;
+    color: #82796e;
+    letter-spacing: .08em;
+    transform: rotate(-8deg)
+}
+
+.screen-stack {
+    position: absolute;
+    left: 2%;
+    top: 70px;
+    width: 280px;
+    height: 220px
+}
+
+.screen-stack span {
+    position: absolute;
+    border: 8px solid #cdb897;
+    border-radius: 13px;
+    background: #fff7e8;
+    width: 190px;
+    height: 130px
+}
+
+.screen-stack span:nth-child(2) {
+    left: 35px;
+    top: 35px
+}
+
+.screen-stack span:nth-child(3) {
+    left: 75px;
+    top: 70px
+}
+
+.journey-orbit--senior img {
+    left: 45%;
+    height: 455px
+}
+
+.impact-note {
+    position: absolute;
+    right: -2%;
+    top: 60px;
+    background: #fff3d8;
+    border-radius: 14px;
+    padding: 18px;
+    font: 20px Georgia;
+    color: #6b5a42;
+    transform: rotate(4deg);
+    box-shadow: 0 14px 30px #805c1d14
+}
+
+.impact-note b {
+    color: var(--gold)
+}
+
+.journey-orbit--start img {
+    height: 460px
+}
+
+.start-note {
+    position: absolute;
+    right: 1%;
+    top: 50px;
+    font: italic 21px Georgia;
+    transform: rotate(-7deg);
+    color: #5f584f
+}
+
+.start-code {
+    position: absolute;
+    left: 5%;
+    top: 30%;
+    width: 68px;
+    height: 68px;
+    border-radius: 50%;
+    background: #fff;
+    display: grid;
+    place-items: center;
+    color: #126db4;
+    font-size: 24px;
+    font-weight: 900;
+    box-shadow: 0 10px 25px #0001
+}
+
+.journey-end {
+    position: relative;
+    z-index: 2;
+    margin: 35px auto 0;
+    max-width: 360px;
+    border: 1px solid #ead9bd;
+    background: #fff9ee;
+    border-radius: 999px;
+    padding: 15px 22px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    box-shadow: 0 15px 35px #69481012
+}
+
+.journey-end span {
+    font-size: 28px
+}
+
+.journey-end div {
+    display: flex;
+    flex-direction: column;
+    flex: 1
+}
+
+.journey-end small {
+    font-size: 8px;
+    color: #9c720d;
+    font-weight: 900;
+    letter-spacing: .1em
+}
+
+.journey-end strong {
+    font-size: 13px
+}
+
+.journey-end>b {
+    color: var(--gold);
+    font-size: 24px
+}
+
+@media(max-width:900px) {
+    .experience-journey {
+        padding: 80px 22px 90px
+    }
+
+    .journey-hero {
+        grid-template-columns: 1fr;
+        gap: 10px
+    }
+
+    .journey-hero-visual {
+        height: 430px
+    }
+
+    .journey-path {
+        left: 20px
+    }
+
+    .journey-step,
+    .journey-step--right {
+        grid-template-columns: 1fr;
+        gap: 15px;
+        padding: 55px 0 80px 50px
+    }
+
+    .journey-step--right .journey-copy,
+    .journey-step--right .journey-orbit {
+        grid-column: auto;
+        grid-row: auto
+    }
+
+    .journey-step--right .journey-orbit {
+        order: 2
+    }
+
+    .journey-dot {
+        left: 20px;
+        top: 90px
+    }
+
+    .journey-number {
+        left: 48px;
+        top: 40px
+    }
+
+    .journey-orbit {
+        height: 350px
+    }
+
+    .journey-stats {
+        flex-wrap: wrap
+    }
+}
+
+@media(max-width:560px) {
+    .journey-intro h2 {
+        font-size: 55px
+    }
+
+    .journey-intro>p {
+        font-size: 14px
+    }
+
+    .journey-hero-visual {
+        height: 360px
+    }
+
+    .hero-orbit {
+        inset: 25px 0
+    }
+
+    .hero-orbit img {
+        height: 325px
+    }
+
+    .journey-hero-visual>strong {
+        display: none
+    }
+
+    .journey-step,
+    .journey-step--right {
+        padding-left: 35px
+    }
+
+    .journey-path,
+    .journey-dot {
+        left: 8px
+    }
+
+    .journey-company h3 {
+        font-size: 20px
+    }
+
+    .journey-company h4 {
+        font-size: 16px
+    }
+
+    .journey-copy {
+        padding: 0
+    }
+
+    .journey-orbit {
+        height: 310px
+    }
+
+    .journey-orbit img {
+        height: 285px
+    }
+
+    .journey-orbit--cloud img {
+        height: 770px;
+        width:880px
+    }
+
+    .journey-orbit--cloud .server-art {
+        width: 260px;
+        height: 160px
+    }
+
+    .journey-number {
+        font-size: 80px
+    }
+
+    .journey-stats {
+        gap: 14px
+    }
+
+    .journey-stats span {
+        min-width: 110px
+    }
+}
+/* =========================================================
+   FINAL RESPONSIVE EXPERIENCE LAYOUT
+   - Tablet keeps a compact two-column hero.
+   - Phone keeps the hero image beside the "Experience Journey" title.
+   - Timeline preserves left/right alternating composition on small screens.
+   ========================================================= */
+@media (max-width: 900px) {
+  .experience-journey {
+    padding: 76px 20px 86px;
+  }
+
+  .journey-hero {
+    min-height: 390px;
+    grid-template-columns: minmax(0, 1.12fr) minmax(250px, .88fr);
+    gap: 26px;
+    align-items: center;
+  }
+
+  .journey-intro h2 {
+    font-size: clamp(52px, 8vw, 78px);
+    margin-bottom: 20px;
+  }
+
+  .journey-intro > p {
+    font-size: 14px;
+    line-height: 1.65;
+  }
+
+  .journey-stats {
+    gap: 18px;
+    margin-top: 28px;
+  }
+
+  .journey-stats span {
+    padding-left: 12px;
+  }
+
+  .journey-stats b {
+    font-size: 23px;
+  }
+
+  .journey-hero-visual {
+    height: 330px;
+    min-width: 0;
+  }
+
+  .hero-orbit {
+    inset: 16px 0 8px;
+  }
+
+  .hero-orbit img {
+    height: 300px;
+    max-width: 86%;
+  }
+
+  .journey-hero-visual > strong {
+    right: 0;
+    top: 12px;
+    font-size: 20px;
+  }
+
+  .journey-body {
+    margin-top: 36px;
+  }
+
+  /* Keep the central timeline and alternating sides on tablets. */
+  .journey-path {
+    left: 50%;
+  }
+
+  .journey-step,
+  .journey-step--right {
+    min-height: 460px;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 34px;
+    padding: 48px 0;
+  }
+
+  .journey-step--left .journey-copy {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  .journey-step--left .journey-orbit {
+    grid-column: 2;
+    grid-row: 1;
+  }
+
+  .journey-step--right .journey-copy {
+    grid-column: 2;
+    grid-row: 1;
+  }
+
+  .journey-step--right .journey-orbit {
+    grid-column: 1;
+    grid-row: 1;
+    order: initial;
+  }
+
+  .journey-dot {
+    left: 50%;
+    top: 50%;
+  }
+
+  .journey-number {
+    left: 0;
+    top: 30px;
+    font-size: 86px;
+  }
+
+  .journey-copy {
+    padding: 0 14px;
+  }
+
+  .journey-company h3 {
+    font-size: 22px;
+  }
+
+  .journey-company h4 {
+    font-size: 16px;
+  }
+
+  .journey-copy > p {
+    font-size: 12.5px;
+  }
+
+  .journey-orbit {
+    height: 320px;
+  }
+
+  .journey-orbit img {
+    height: 290px;
+    max-width: 92%;
+  }
+
+  .journey-orbit--senior img,
+  .journey-orbit--start img {
+    height: 340px;
+  }
+
+  .journey-orbit--cloud img {
+    height: 300px;
+    width: auto;
+  }
+
+  .journey-orbit--mern::before,
+  .journey-orbit--azure::before {
+    width: min(300px, 92%);
+    height: min(300px, 92%);
+  }
+}
+
+@media (max-width: 600px) {
+  .experience-journey {
+    padding: 64px 12px 72px;
+  }
+
+  /* Hero image sits beside Experience Journey instead of below it. */
+  .journey-hero {
+    position: relative;
+    display: block;
+    min-height: 0;
+  }
+
+  .journey-intro {
+    position: relative;
+    z-index: 3;
+  }
+
+  .journey-kicker {
+    display: block;
+    max-width: 54%;
+    font-size: 8px;
+    letter-spacing: .22em;
+  }
+
+  .journey-intro h2 {
+    max-width: 58%;
+    margin: 10px 0 0;
+    font-size: clamp(35px, 10.8vw, 48px);
+    line-height: .9;
+    letter-spacing: -.065em;
+  }
+
+  .journey-hero-visual {
+    position: absolute;
+    z-index: 2;
+    top: -8px;
+    right: -8px;
+    width: 43%;
+    height: 190px;
+  }
+
+  .hero-orbit {
+    inset: 12px 0 0;
+    border-width: 1px;
+    background: radial-gradient(circle, #ffd86b 0 31%, transparent 32%);
+  }
+
+  .hero-orbit img {
+    bottom: -2px;
+    height: 170px;
+    max-width: 96%;
+  }
+
+  .journey-hero-visual > strong {
+    display: none;
+  }
+
+  .journey-intro > p {
+    width: 100%;
+    max-width: 100%;
+    margin: 42px 0 0;
+    padding-right: 4px;
+    font-size: 11px;
+    line-height: 1.55;
+  }
+
+  .journey-stats {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    width: 100%;
+    gap: 4px;
+    margin-top: 24px;
+  }
+
+  .journey-stats span {
+    min-width: 0;
+    padding-left: 9px;
+    font-size: 7px;
+    line-height: 1.35;
+  }
+
+  .journey-stats b {
+    font-size: 19px;
+    margin-bottom: 2px;
+  }
+
+  .journey-body {
+    margin-top: 30px;
+  }
+
+  /* Preserve desktop-style left/right alternating layout on phones. */
+  .journey-path {
+    left: 50%;
+    top: 30px;
+    bottom: 40px;
+  }
+
+  .journey-step,
+  .journey-step--right {
+    min-height: 315px;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 12px;
+    align-items: center;
+    padding: 36px 0 42px;
+  }
+
+  .journey-step--left .journey-copy {
+    grid-column: 1;
+    grid-row: 1;
+    padding: 0 11px 0 0;
+  }
+
+  .journey-step--left .journey-orbit {
+    grid-column: 2;
+    grid-row: 1;
+  }
+
+  .journey-step--right .journey-copy {
+    grid-column: 2;
+    grid-row: 1;
+    padding: 0 0 0 11px;
+  }
+
+  .journey-step--right .journey-orbit {
+    grid-column: 1;
+    grid-row: 1;
+    order: initial;
+  }
+
+  .journey-dot {
+    left: 50%;
+    top: 50%;
+    width: 9px;
+    height: 9px;
+    border-width: 2px;
+  }
+
+  .journey-number {
+    top: 13px;
+    left: 4px;
+    font-size: 48px;
+    opacity: .72;
+  }
+
+  .journey-period {
+    gap: 6px;
+    margin-bottom: 10px;
+    font-size: 7.5px;
+    line-height: 1.35;
+    flex-wrap: wrap;
+  }
+
+  .journey-period b {
+    padding: 5px 7px;
+    font-size: 6px;
+  }
+
+  .journey-company {
+    gap: 7px;
+  }
+
+  .journey-company h3 {
+    font-size: clamp(13px, 4vw, 17px);
+    line-height: 1.05;
+    margin-bottom: 3px;
+  }
+
+  .journey-company h4 {
+    font-size: clamp(10px, 3.2vw, 13px);
+    line-height: 1.15;
+  }
+
+  .journey-copy > p {
+    margin: 9px 0 0;
+    font-size: 8.2px;
+    line-height: 1.45;
+  }
+
+  .journey-chips {
+    gap: 4px;
+    margin-top: 10px;
+  }
+
+  .journey-chips span {
+    gap: 4px;
+    padding: 5px 6px;
+    border-radius: 7px;
+    font-size: 5.8px;
+    line-height: 1.1;
+  }
+
+  .journey-chips svg {
+    font-size: 10px;
+  }
+
+  .journey-orbit {
+    height: 205px;
+    min-width: 0;
+  }
+
+  .journey-orbit img {
+    height: 190px;
+    max-width: 98%;
+  }
+
+  .journey-orbit--senior img,
+  .journey-orbit--start img {
+    height: 215px;
+  }
+
+  .journey-orbit--cloud img {
+    left: 50%;
+    width: auto;
+    height: 205px;
+  }
+
+  .journey-orbit--mern::before,
+  .journey-orbit--azure::before {
+    width: 175px;
+    height: 175px;
+    max-width: 96%;
+    max-height: 96%;
+  }
+
+  .journey-orbit--mern b,
+  .impact-note,
+  .start-note,
+  .start-code,
+  .cloud-label,
+  .cloud,
+  .azure-a {
+    display: none;
+  }
+}
+
+@media (max-width: 380px) {
+  .journey-intro h2 {
+    max-width: 60%;
+    font-size: 33px;
+  }
+
+  .journey-hero-visual {
+    width: 42%;
+    height: 174px;
+  }
+
+  .hero-orbit img {
+    height: 155px;
+  }
+
+  .journey-intro > p {
+    margin-top: 34px;
+  }
+
+  .journey-step,
+  .journey-step--right {
+    gap: 8px;
+  }
+
+  .journey-copy > p {
+    font-size: 7.5px;
+  }
+
+  .journey-chips span {
+    padding: 4px 5px;
+    font-size: 5.2px;
+  }
+
+  .journey-orbit {
+    height: 185px;
+  }
+
+  .journey-orbit img {
+    height: 172px;
+  }
+}
+
+/* =========================================================
+   FINAL EXPERIENCE RESPONSIVE POLISH
+   - Explicit Azure branding remains visible on phone/tablet
+   - Alternating desktop composition remains readable at small widths
+   ========================================================= */
+@media (max-width: 900px) {
+  .journey-orbit--azure .azure-a {
+    display: block !important;
+    z-index: 1 !important;
+    right: 8% !important;
+    top: 8% !important;
+    font-size: clamp(46px, 8vw, 78px) !important;
+    line-height: 1 !important;
+    color: #67b8ef !important;
+    opacity: .34 !important;
+    letter-spacing: -.06em !important;
+  }
+}
+
+@media (max-width: 600px) {
+  .journey-orbit--azure .azure-a {
+    display: block !important;
+    right: 3% !important;
+    top: 15% !important;
+    font-size: clamp(27px, 8.3vw, 38px) !important;
+    opacity: .38 !important;
+  }
+
+  .journey-orbit--azure::after {
+    content: "MICROSOFT AZURE";
+    position: absolute;
+    z-index: 5;
+    right: 4px;
+    bottom: 14px;
+    padding: 4px 6px;
+    border: 1px solid rgba(35,120,186,.22);
+    border-radius: 999px;
+    background: rgba(255,255,255,.82);
+    color: #2378ba;
+    font-size: 5.5px;
+    font-weight: 900;
+    letter-spacing: .08em;
+    white-space: nowrap;
+  }
+
+  .journey-step--left .journey-copy,
+  .journey-step--right .journey-copy {
+    min-width: 0;
+  }
+
+  .journey-company h3,
+  .journey-company h4 {
+    overflow-wrap: anywhere;
+  }
+}
+
+/* =========================================================
+   V3 RESPONSIVE EXPERIENCE FIX
+   - Azure name is always visible
+   - phone/tablet keep alternating copy + visual composition
+   ========================================================= */
+.azure-badge {
+  position: absolute;
+  z-index: 6;
+  right: 10%;
+  bottom: 28px;
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  padding: 0 12px;
+  border: 1px solid rgba(35,120,186,.28);
+  border-radius: 999px;
+  background: rgba(255,255,255,.9);
+  color: #2378ba;
+  box-shadow: 0 8px 20px rgba(35,120,186,.10);
+  font-size: 9px;
+  font-weight: 900;
+  letter-spacing: .07em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+@media (max-width: 900px) {
+  .experience-journey {
+    padding: 72px 4vw 82px !important;
+  }
+
+  .journey-hero {
+    min-height: 390px !important;
+    grid-template-columns: minmax(0, 1.08fr) minmax(220px, .92fr) !important;
+    gap: 28px !important;
+  }
+
+  .journey-intro h2 {
+    font-size: clamp(48px, 8.2vw, 72px) !important;
+  }
+
+  .journey-hero-visual {
+    height: 340px !important;
+  }
+
+  .hero-orbit {
+    inset: 18px 8px 8px !important;
+  }
+
+  .hero-orbit img {
+    height: 305px !important;
+    max-width: 90% !important;
+  }
+
+  .journey-step,
+  .journey-step--right {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) !important;
+    gap: 34px !important;
+    min-height: 430px !important;
+    padding: 46px 0 !important;
+  }
+
+  .journey-orbit {
+    min-width: 0 !important;
+    height: 300px !important;
+  }
+
+  .journey-orbit img {
+    height: 270px !important;
+    max-width: 92% !important;
+  }
+
+  .journey-orbit--mern::before,
+  .journey-orbit--azure::before {
+    width: 285px !important;
+    height: 285px !important;
+    max-width: 95% !important;
+    max-height: 95% !important;
+  }
+
+  .journey-orbit--azure .azure-a {
+    display: block !important;
+    right: 6% !important;
+    top: 3% !important;
+    font-size: clamp(54px, 8vw, 74px) !important;
+    opacity: .30 !important;
+  }
+
+  .azure-badge {
+    right: 8% !important;
+    bottom: 18px !important;
+    font-size: 7px !important;
+    min-height: 24px !important;
+    padding: 0 9px !important;
+  }
+}
+
+@media (max-width: 600px) {
+  .experience-journey {
+    padding: 56px 12px 68px !important;
+  }
+
+  /* Header stays like desktop: text left, portrait right. */
+  .journey-hero {
+    min-height: 250px !important;
+    display: grid !important;
+    grid-template-columns: minmax(0, 1.13fr) minmax(112px, .87fr) !important;
+    align-items: center !important;
+    gap: 8px !important;
+  }
+
+  .journey-intro {
+    min-width: 0 !important;
+  }
+
+  .journey-kicker {
+    font-size: 6px !important;
+    letter-spacing: .20em !important;
+  }
+
+  .journey-intro h2 {
+    max-width: none !important;
+    margin: 8px 0 10px !important;
+    font-size: clamp(30px, 10.4vw, 43px) !important;
+    line-height: .88 !important;
+  }
+
+  .journey-intro > p {
+    margin: 0 !important;
+    max-width: 94% !important;
+    font-size: 7.5px !important;
+    line-height: 1.48 !important;
+  }
+
+  .journey-stats {
+    gap: 7px !important;
+    margin-top: 14px !important;
+  }
+
+  .journey-stats span {
+    padding-left: 7px !important;
+    font-size: 5.5px !important;
+  }
+
+  .journey-stats b {
+    font-size: 17px !important;
+  }
+
+  .journey-hero-visual {
+    position: relative !important;
+    width: 100% !important;
+    height: 205px !important;
+    align-self: center !important;
+  }
+
+  .hero-orbit {
+    inset: 12px 0 5px !important;
+  }
+
+  .hero-orbit img {
+    height: 188px !important;
+    max-width: 98% !important;
+  }
+
+  .journey-hero-visual > strong {
+    display: none !important;
+  }
+
+  .journey-body {
+    margin-top: 32px !important;
+  }
+
+  .journey-path {
+    left: 50% !important;
+  }
+
+  /* Every experience remains left/right like desktop rather than stacking. */
+  .journey-step,
+  .journey-step--right {
+    min-height: 330px !important;
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) !important;
+    gap: 12px !important;
+    align-items: center !important;
+    padding: 34px 0 40px !important;
+  }
+
+  .journey-step--left .journey-copy {
+    grid-column: 1 !important;
+    grid-row: 1 !important;
+    padding: 0 10px 0 0 !important;
+  }
+
+  .journey-step--left .journey-orbit {
+    grid-column: 2 !important;
+    grid-row: 1 !important;
+  }
+
+  .journey-step--right .journey-copy {
+    grid-column: 2 !important;
+    grid-row: 1 !important;
+    padding: 0 0 0 10px !important;
+  }
+
+  .journey-step--right .journey-orbit {
+    grid-column: 1 !important;
+    grid-row: 1 !important;
+  }
+
+  .journey-company h3 {
+    font-size: clamp(12px, 3.9vw, 16px) !important;
+    overflow-wrap: normal !important;
+  }
+
+  .journey-company h4 {
+    font-size: clamp(9px, 3vw, 12px) !important;
+    overflow-wrap: normal !important;
+  }
+
+  .journey-copy > p {
+    font-size: 7.4px !important;
+    line-height: 1.42 !important;
+  }
+
+  .journey-chips span {
+    padding: 4px 5px !important;
+    font-size: 5px !important;
+  }
+
+  .journey-orbit {
+    height: 205px !important;
+  }
+
+  .journey-orbit img,
+  .journey-orbit--senior img,
+  .journey-orbit--start img,
+  .journey-orbit--cloud img {
+    height: 190px !important;
+    max-width: 100% !important;
+  }
+
+  .journey-orbit--mern::before,
+  .journey-orbit--azure::before {
+    width: 176px !important;
+    height: 176px !important;
+    max-width: 98% !important;
+    max-height: 98% !important;
+  }
+
+  .journey-orbit--azure .azure-a {
+    display: block !important;
+    right: 1% !important;
+    top: 8% !important;
+    font-size: clamp(29px, 9vw, 39px) !important;
+    opacity: .35 !important;
+  }
+
+  .journey-orbit--azure::after {
+    content: none !important;
+  }
+
+  .azure-badge {
+    display: inline-flex !important;
+    right: 2px !important;
+    bottom: 7px !important;
+    min-height: 18px !important;
+    padding: 0 5px !important;
+    font-size: 4.8px !important;
+    letter-spacing: .05em !important;
+  }
+}
+
+/* =========================================================
+   V4 EXPERIENCE RESPONSIVE COMPOSITION
+   Desktop-style 50/50 layout remains on tablet and phone.
+   Azure visual stays large and the AZURE title is readable.
+   ========================================================= */
+@media (max-width: 900px) {
+  .journey-step,
+  .journey-step--right {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) !important;
+    gap: 18px !important;
+    min-height: 390px !important;
+    padding: 38px 0 !important;
+    align-items: center !important;
+  }
+
+  .journey-step--left .journey-copy { grid-column: 1 !important; grid-row: 1 !important; }
+  .journey-step--left .journey-orbit { grid-column: 2 !important; grid-row: 1 !important; }
+  .journey-step--right .journey-orbit { grid-column: 1 !important; grid-row: 1 !important; }
+  .journey-step--right .journey-copy { grid-column: 2 !important; grid-row: 1 !important; }
+
+  .journey-copy { min-width: 0 !important; padding: 0 10px !important; }
+  .journey-company h3 { font-size: clamp(18px, 3.2vw, 28px) !important; }
+  .journey-company h4 { font-size: clamp(14px, 2.6vw, 22px) !important; }
+  .journey-copy > p { font-size: clamp(9px, 1.65vw, 13px) !important; line-height: 1.55 !important; }
+  .journey-period { font-size: clamp(7px, 1.25vw, 10px) !important; }
+
+  .journey-orbit {
+    height: 300px !important;
+    min-width: 0 !important;
+    overflow: visible !important;
+  }
+
+  .journey-orbit img {
+    height: 270px !important;
+    max-width: 96% !important;
+  }
+
+  .journey-orbit--azure::before {
+    width: 285px !important;
+    height: 285px !important;
+    max-width: 96% !important;
+    max-height: 96% !important;
+  }
+
+  .journey-orbit--azure .azure-a {
+    display: block !important;
+    z-index: 1 !important;
+    top: 4% !important;
+    right: 3% !important;
+    font-size: clamp(46px, 9vw, 84px) !important;
+    line-height: .85 !important;
+    opacity: .5 !important;
+    color: #59b8ef !important;
+  }
+
+  .journey-orbit--azure img {
+    position: relative !important;
+    z-index: 3 !important;
+  }
+
+  .azure-badge {
+    z-index: 7 !important;
+    right: 2% !important;
+    bottom: 18px !important;
+  }
+}
+
+@media (max-width: 600px) {
+  .experience-journey {
+    padding-left: 8px !important;
+    padding-right: 8px !important;
+  }
+
+  .journey-step,
+  .journey-step--right {
+    grid-template-columns: minmax(0, .98fr) minmax(0, 1.02fr) !important;
+    gap: 6px !important;
+    min-height: 255px !important;
+    padding: 24px 0 !important;
+  }
+
+  .journey-copy { padding: 0 5px !important; }
+  .journey-number { font-size: 56px !important; top: 3px !important; }
+  .journey-period { font-size: 6.2px !important; margin-bottom: 7px !important; }
+  .journey-company h3 { font-size: 14px !important; line-height: 1.05 !important; }
+  .journey-company h4 { font-size: 11px !important; line-height: 1.05 !important; margin-top: 4px !important; }
+  .journey-copy > p { font-size: 7.2px !important; line-height: 1.45 !important; margin-top: 9px !important; }
+
+  .journey-chips { gap: 4px !important; margin-top: 10px !important; }
+  .journey-chips span {
+    min-height: 22px !important;
+    padding: 0 6px !important;
+    font-size: 5px !important;
+    white-space: nowrap !important;
+  }
+
+  .journey-orbit { height: 205px !important; }
+  .journey-orbit img { height: 192px !important; max-width: 100% !important; }
+
+  .journey-orbit--azure::before {
+    width: 198px !important;
+    height: 198px !important;
+  }
+
+  .journey-orbit--azure .azure-a {
+    display: block !important;
+    top: 2% !important;
+    right: 0 !important;
+    font-size: clamp(30px, 10.5vw, 46px) !important;
+    opacity: .52 !important;
+  }
+
+  .journey-orbit--azure .cloud {
+    transform: scale(.72) !important;
+    transform-origin: center !important;
+  }
+
+  .azure-badge {
+    display: inline-flex !important;
+    min-height: 18px !important;
+    padding: 0 6px !important;
+    right: 0 !important;
+    bottom: 7px !important;
+    font-size: 4.7px !important;
+  }
+
+  /* remove duplicate tiny pseudo badge; the real Azure badge is enough */
+  .journey-orbit--azure::after { display: none !important; }
+}

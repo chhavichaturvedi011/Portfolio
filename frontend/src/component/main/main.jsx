@@ -126,14 +126,14 @@ function Main() {
         <div className="hero-studio__actions">
           <button
             type="button"
-            className="hero-studio__primary"
+            className="hero-studio__secondary"
             onClick={() => go("About")}
           >
             More about me <span>↗</span>
           </button>
           <button
             type="button"
-            className="hero-studio__secondary"
+            className="hero-studio__primary"
             onClick={() => go("Project")}
           >
             View projects
@@ -146,8 +146,8 @@ function Main() {
           ["Main", FaHome, "Home"],
           ["About", FaUser, "About"],
           ["Project", FaBriefcase, "Projects"],
-          ["Contact", FaEnvelope, "Contact"],
-          ["Contact", FaPaperPlane, "Hire me"],
+          ["Experience", FaEnvelope, "Experience"],
+          ["Contact", FaPaperPlane, "Contact"],
         ].map(([id, Icon, label]) => (
           <button
             key={label}

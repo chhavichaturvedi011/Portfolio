@@ -1443,3 +1443,76 @@
   .footer-cta-person { width: 192px !important; right: -5% !important; }
   .footer-cta-button > span:first-child { font-size: 6px !important; }
 }
+
+
+/* === V6 requested footer CTA clarity + mobile edge spacing === */
+@media (max-width: 620px) {
+  .portfolio-footer {
+    padding-left: 18px !important;
+    padding-right: 18px !important;
+  }
+
+  .portfolio-footer__inner {
+    width: 100% !important;
+  }
+
+  .footer-cta-scene {
+    width: 100% !important;
+    margin: 0 auto !important;
+    overflow: hidden !important;
+    border-radius: 18px;
+  }
+
+  .footer-cta-button {
+    left: 0 !important;
+    width: 76% !important;
+    height: 56px !important;
+    min-height: 56px !important;
+    padding: 0 20px !important;
+    justify-content: center !important;
+  }
+
+  .footer-cta-button > span:first-child {
+    font-size: 10px !important;
+    font-weight: 900 !important;
+    letter-spacing: .12em !important;
+    line-height: 1 !important;
+    white-space: nowrap !important;
+  }
+
+  .footer-cta-person {
+    right: 0 !important;
+    width: min(218px, 58vw) !important;
+    max-height: 276px !important;
+    object-fit: contain !important;
+  }
+
+  .portfolio-footer__columns {
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+  }
+
+  .portfolio-footer__bottom {
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+  }
+}
+
+@media (max-width: 390px) {
+  .portfolio-footer {
+    padding-left: 16px !important;
+    padding-right: 16px !important;
+  }
+  .footer-cta-button {
+    width: 78% !important;
+    height: 52px !important;
+    min-height: 52px !important;
+  }
+  .footer-cta-button > span:first-child {
+    font-size: 9px !important;
+  }
+  .footer-cta-person {
+    width: min(204px, 59vw) !important;
+    right: -2px !important;
+  }
+}

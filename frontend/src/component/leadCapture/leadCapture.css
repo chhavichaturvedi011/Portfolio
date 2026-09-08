@@ -304,3 +304,25 @@
   .lead-popup-mark { margin-bottom: 18px; }
   .lead-popup-card h2 { padding-right: 18px; font-size: 37px; }
 }
+
+
+/* === Email field spacing + phone safe padding === */
+.lead-email-field {
+  padding:0 18px;
+  border-radius:3px;
+}
+.lead-email-field svg { flex:0 0 auto; margin-right:2px; }
+.lead-email-field input {
+  min-height:52px;
+  padding:0 4px;
+  line-height:1.4;
+}
+@media (max-width: 560px) {
+  .project-lead-cta { padding-inline:14px; }
+  .project-lead-cta__inner { width:100% !important; padding:46px 0 !important; }
+  .project-lead-cta__form { padding:16px !important; }
+  .lead-email-form { gap:10px; }
+  .lead-email-field { width:100%; height:54px; padding:0 16px; }
+  .lead-email-field input { min-height:50px; font-size:13px; }
+  .lead-email-form button { min-height:52px; }
+}
