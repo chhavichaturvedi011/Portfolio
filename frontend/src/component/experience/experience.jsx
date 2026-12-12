@@ -31,7 +31,7 @@ const experiences = [
   {
     no: "01",
     current: true,
-    period: "Jul 2026 — Present",
+    period: "Jul 2026 — Present · Full-Time",
     company: "Jyoti Weighing Systems",
     role: "Senior Software Engineer",
     // mark: "JW",
