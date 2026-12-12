@@ -91,7 +91,7 @@ products.
         ))}
 
         <div className="about-experience-card">
-          <strong>2.5+</strong>
+          <strong>2.10+</strong>
           <span>Years Experience</span>
         </div>
       </div>
