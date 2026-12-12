@@ -271,7 +271,7 @@ function Experience() {
               <b>5</b> Roles
             </span>
             <span>
-              <b>2+</b> Years of Experience
+              <b>2.10+</b> Years of Experience
             </span>
             <span>
               <b>∞</b> Learning
